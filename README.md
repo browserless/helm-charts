@@ -8,12 +8,11 @@ default image is the `ghcr.io/browserless/chromium` release that `image.tag`
 names in [`values.yaml`](charts/browserless/values.yaml); the chart's
 `appVersion` always names the same release.
 
-## Quick start
+Part of **[Browserless](https://www.browserless.io/?utm_source=github&utm_medium=referral&utm_campaign=helm-charts&utm_content=top-banner)**: real browsers for AI agents and automation, in our cloud or yours.
 
-> If the chart is not yet published or not accessible, use
-> [Install from a checkout](#install-from-a-checkout) for the install step
-> instead. After publication, verify the package is public for anonymous
-> installs.
+[Self-hosting docs](https://docs.browserless.io/enterprise/docker/overview?utm_source=github&utm_medium=referral&utm_campaign=helm-charts&utm_content=cta-docs) · [Quick start](#quick-start) · [Releases](https://github.com/browserless/helm-charts/releases)
+
+## Quick start
 
 Needs Helm 4, kubectl with access to a cluster, OpenSSL and curl. Create a new
 namespace and a Secret holding a random token:
@@ -225,6 +224,9 @@ permissions, admission policies, image pulls and the upgrade interruption.
 
 ## Development
 
+<details>
+<summary><b>Show details</b></summary>
+
 Needs Node.js of the major version in [`.nvmrc`](.nvmrc) (CI uses its latest
 release), Docker, jq, OpenSSL and ShellCheck:
 
@@ -272,7 +274,12 @@ That proves integrity, not authenticity: a release whose binary and checksum fil
 were both replaced would pass, and `tools/go.sum`, which Dependabot maintains,
 does not attest the binaries.
 
+</details>
+
 ## Releases
+
+<details>
+<summary><b>Show details</b></summary>
 
 Pull requests are squash-merged with the pull request title as the commit
 subject and a blank body (`squash_merge_commit_title=PR_TITLE`,
@@ -325,7 +332,12 @@ helm upgrade --install browserless "$CHART@$DIGEST" \
   --wait --timeout 10m
 ```
 
+</details>
+
 ### Repository settings
+
+<details>
+<summary><b>Show details</b></summary>
 
 - A `release-please` environment limited to `main`, without administrator
   bypass, holding the release GitHub App's client ID (`RELEASE_APP_CLIENT_ID`
@@ -358,7 +370,12 @@ tag points to. The App cannot change rulesets, and `scripts/publish-chart.sh`
 publishes only a tag on `main` that matches its chart version and is not yet in
 the registry. After the first publish, make the GHCR package public.
 
+</details>
+
 ## Dependency updates
+
+<details>
+<summary><b>Show details</b></summary>
 
 Dependabot ([`.github/dependabot.yml`](.github/dependabot.yml)) proposes updates
 for the default image (`helm`, as `build` commits), workflow actions, Helm,
@@ -371,3 +388,17 @@ check does not run again for it, which is why branch protection requires only
 workflow adds it again. A node image that the pinned kind release cannot start
 fails CI until kind is updated. Not covered: the Node.js patch release, and the
 runner's ShellCheck, jq, OpenSSL and Docker; kubectl runs inside the kind node.
+
+</details>
+
+## More from Browserless
+
+- [`browserless`](https://github.com/browserless/browserless): headless browsers for Puppeteer and Playwright, in Docker or our cloud.
+- [`browserless-mcp`](https://github.com/browserless/browserless-mcp): give any AI agent a real browser through the Model Context Protocol.
+- [`browserless-cli`](https://github.com/browserless/browserless-cli): turn logins from your local browser into reusable cloud profiles, from your terminal.
+- [`bap-py`](https://github.com/browserless/bap-py): Python client for the Browser Automation Protocol (BAP).
+- Other plugins: [Claude Code](https://github.com/browserless/claude-plugin), [Cursor](https://github.com/browserless/cursor-mcp-plugin), [Gemini CLI](https://github.com/browserless/gemini-extension), [n8n](https://github.com/browserless/n8n-nodes-browserless-api), [Dify](https://github.com/browserless/dify-plugin).
+- Framework examples: [LangChain](https://github.com/browserless/browserless-langchain), [LlamaIndex](https://github.com/browserless/browserless-llamaindex), [Agno](https://github.com/browserless/browserless-agno), [Mastra](https://github.com/browserless/mastra-cookbook).
+- [All repositories](https://github.com/browserless)
+
+[YouTube](https://www.youtube.com/@browserless) · [Blog](https://www.browserless.io/blog?utm_source=github&utm_medium=referral&utm_campaign=helm-charts&utm_content=footer) · [Changelog](https://www.browserless.io/changelog?utm_source=github&utm_medium=referral&utm_campaign=helm-charts&utm_content=footer) · [Status](https://status.browserless.io/) · [X](https://x.com/browserless) · [LinkedIn](https://www.linkedin.com/company/browserless)
