@@ -4,7 +4,7 @@ go 1.26.0
 
 require (
 	github.com/rhysd/actionlint v1.7.12
-	helm.sh/helm/v4 v4.3.2
+	helm.sh/helm/v4 v4.3.3
 	sigs.k8s.io/kind v0.33.0
 )
 
